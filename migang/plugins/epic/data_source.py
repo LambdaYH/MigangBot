@@ -120,7 +120,9 @@ async def get_epic_free(self_id: int) -> Tuple[List, int]:
                             else:
                                 game_desp = ""
                         except Exception:
-                            logger.error(f"获取epic游戏详情异常：{traceback.format_exc()}")
+                            logger.error(
+                                f"获取epic游戏详情异常：{traceback.format_exc()}"
+                            )
                             game_desp = ""
                     else:
                         game_desp = game["description"]

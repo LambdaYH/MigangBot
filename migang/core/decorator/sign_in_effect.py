@@ -152,7 +152,7 @@ class SignInEffect:
                         Union[str, Coroutine[Any, Any, str]], Optional[Dict[str, Any]]
                     ],
                 ],
-            ]
+            ],
         ):
             effect = Effect(name=name, func=func)
             self.__effects.append(effect)
@@ -173,7 +173,7 @@ class SignInEffect:
             func: Callable[
                 ...,
                 str | None,
-            ]
+            ],
         ):
             self.__addtional_effects.append(BaseEffect(func=func))
 

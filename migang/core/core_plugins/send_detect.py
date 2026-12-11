@@ -1,5 +1,5 @@
-"""检测群内重复回复内容，防止两个bot刷屏，需要在go-cqhttp里开启自身消息上报
-"""
+"""检测群内重复回复内容，防止两个bot刷屏，需要在go-cqhttp里开启自身消息上报"""
+
 import time
 import bisect
 from typing import Any, Dict

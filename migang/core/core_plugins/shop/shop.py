@@ -246,6 +246,9 @@ def draw_shop() -> BytesIO:
         max_fontsize=60,
     )
     bk.draw_text(
-        (10, 10), text="发送 购买道具【商品名/序号】购买", fontname="DFBuDingW12-GB", fontsize=20
+        (10, 10),
+        text="发送 购买道具【商品名/序号】购买",
+        fontname="DFBuDingW12-GB",
+        fontsize=20,
     )
     return bk.save_png()

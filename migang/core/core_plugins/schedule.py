@@ -1,5 +1,4 @@
-"""核心定时任务
-"""
+"""核心定时任务"""
 
 from nonebot import require
 

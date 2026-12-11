@@ -131,7 +131,9 @@ state_confirm = on_fullmatch(
     permission=GROUP,
     rule=check_response_trade,
 )
-put_item = on_command("放置交易物品", priority=5, permission=GROUP, rule=check_put_items)
+put_item = on_command(
+    "放置交易物品", priority=5, permission=GROUP, rule=check_put_items
+)
 
 
 async def check_stock(
@@ -166,7 +168,8 @@ async def _(bot: Bot, event: GroupMessageEvent, state: T_State):
     )
     nickname = member_info.get("card") or member_info.get("nickname")
     await establish_trade.send(
-        f"已申请与 {nickname}({target_user}) 置换道具，等待对方响应（发送 同意交易）", at_sender=True
+        f"已申请与 {nickname}({target_user}) 置换道具，等待对方响应（发送 同意交易）",
+        at_sender=True,
     )
 
 
@@ -344,4 +347,6 @@ async def _(
             )
         )
     else:
-        await put_item.finish(f"物品放置成功，请等待 {nickname}({target_user}) 完成放置")
+        await put_item.finish(
+            f"物品放置成功，请等待 {nickname}({target_user}) 完成放置"
+        )

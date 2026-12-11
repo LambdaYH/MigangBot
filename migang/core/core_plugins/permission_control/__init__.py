@@ -49,7 +49,9 @@ INT_TO_PERM = {
 @perm_ctl.handle()
 async def _(reg_groups: Tuple = RegexGroup()):
     if len(reg_groups) < 3:
-        await perm_ctl.finish("指令错误，请按照 设置用户/群权限 用户 等级 （时长） 重新输入")
+        await perm_ctl.finish(
+            "指令错误，请按照 设置用户/群权限 用户 等级 （时长） 重新输入"
+        )
     type_ = reg_groups[0]
     target_id = int(reg_groups[1])
     perm_int = int(reg_groups[2])

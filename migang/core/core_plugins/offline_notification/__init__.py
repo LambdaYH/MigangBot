@@ -14,7 +14,9 @@ from nonebot.adapters.onebot.v11 import Bot, NoticeEvent
 from migang.core import ConfigItem, get_config
 
 SUBJECT_TEMPLATE_DEFAULT = "机器人 {bot_id} 离线"
-BODY_TEMPLATE_DEFAULT = "机器人 {bot_id} 已离线\n标签: {tag}\n消息: {message}\n时间: {time}"
+BODY_TEMPLATE_DEFAULT = (
+    "机器人 {bot_id} 已离线\n标签: {tag}\n消息: {message}\n时间: {time}"
+)
 
 __plugin_meta__ = PluginMetadata(
     name="机器人离线通知",
@@ -273,7 +275,9 @@ async def _dispatch_notifications(context: Dict[str, Any]) -> None:
         )
 
     if not channel_coroutines:
-        logger.warning("offline_notification: 触发机器人离线事件但未启用任何通知渠道，已跳过发送")
+        logger.warning(
+            "offline_notification: 触发机器人离线事件但未启用任何通知渠道，已跳过发送"
+        )
         return
 
     results = await asyncio.gather(

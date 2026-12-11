@@ -1,5 +1,5 @@
-"""管理用户权限，支持定时管理
-"""
+"""管理用户权限，支持定时管理"""
+
 import heapq
 import asyncio
 from pathlib import Path

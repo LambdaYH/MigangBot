@@ -359,11 +359,11 @@ def get_help_menu_context(
     return {
         "group": True if group_id else False,
         "plugin_list": plugin_list,
-        "column_count": min(
-            math.ceil((plugin_count + len(plugin_list)) / max_column_length), 4
-        )
-        if plugin_list
-        else 1,
+        "column_count": (
+            min(math.ceil((plugin_count + len(plugin_list)) / max_column_length), 4)
+            if plugin_list
+            else 1
+        ),
     }
 
 

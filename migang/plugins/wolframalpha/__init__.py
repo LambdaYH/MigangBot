@@ -1,6 +1,7 @@
 """
 https://github.com/MeetWq/mybot/tree/master/src/plugins/wolfram
 """
+
 from nonebot import on_command
 from nonebot.params import CommandArg
 from nonebot.plugin import PluginMetadata

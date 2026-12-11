@@ -59,15 +59,27 @@ __plugin_config__ = ConfigItem(
 rs_player = {}
 
 russian = on_command(
-    "俄罗斯轮盘", aliases={"装弹", "俄罗斯转盘"}, permission=GROUP, priority=5, block=True
+    "俄罗斯轮盘",
+    aliases={"装弹", "俄罗斯转盘"},
+    permission=GROUP,
+    priority=5,
+    block=True,
 )
 
 accept = on_command(
-    "接受对决", aliases={"接受决斗", "接受挑战"}, permission=GROUP, priority=5, block=True
+    "接受对决",
+    aliases={"接受决斗", "接受挑战"},
+    permission=GROUP,
+    priority=5,
+    block=True,
 )
 
 refuse = on_command(
-    "拒绝对决", aliases={"拒绝决斗", "拒绝挑战"}, permission=GROUP, priority=5, block=True
+    "拒绝对决",
+    aliases={"拒绝决斗", "拒绝挑战"},
+    permission=GROUP,
+    priority=5,
+    block=True,
 )
 
 shot = on_command(
@@ -80,7 +92,15 @@ record = on_command("我的战绩", permission=GROUP, priority=5, block=True)
 
 russian_rank = on_command(
     "胜场排行",
-    aliases={"胜利排行", "败场排行", "失败排行", "欧洲人排行", "慈善家排行", "最高连胜排行", "最高连败排行"},
+    aliases={
+        "胜利排行",
+        "败场排行",
+        "失败排行",
+        "欧洲人排行",
+        "慈善家排行",
+        "最高连胜排行",
+        "最高连败排行",
+    },
     permission=GROUP,
     priority=5,
     block=True,
@@ -91,17 +111,25 @@ russian_rank = on_command(
 async def _(event: GroupMessageEvent):
     try:
         if rs_player[event.group_id][1] == 0:
-            await accept.finish("目前没有发起对决，你接受个啥？速速装弹！", at_sender=True)
+            await accept.finish(
+                "目前没有发起对决，你接受个啥？速速装弹！", at_sender=True
+            )
     except KeyError:
-        await accept.finish("目前没有进行的决斗，请发送 装弹 开启决斗吧！", at_sender=True)
+        await accept.finish(
+            "目前没有进行的决斗，请发送 装弹 开启决斗吧！", at_sender=True
+        )
     if rs_player[event.group_id][2] != 0:
         if (
             rs_player[event.group_id][1] == event.user_id
             or rs_player[event.group_id][2] == event.user_id
         ):
-            await accept.finish("你已经身处决斗之中了啊，给我认真一点啊！", at_sender=True)
+            await accept.finish(
+                "你已经身处决斗之中了啊，给我认真一点啊！", at_sender=True
+            )
         else:
-            await accept.finish("已经有人接受对决了，你还是乖乖等待下一场吧！", at_sender=True)
+            await accept.finish(
+                "已经有人接受对决了，你还是乖乖等待下一场吧！", at_sender=True
+            )
     if rs_player[event.group_id][1] == event.user_id:
         await accept.finish("请不要自己枪毙自己！换人来接受对决...", at_sender=True)
     if (
@@ -125,7 +153,10 @@ async def _(event: GroupMessageEvent):
             and rs_player[event.group_id]["at"] == event.user_id
         ):
             rs_player[event.group_id] = {}
-            await accept.finish("你的金币不足以接受这场对决！对决还未开始便结束了，请重新装弹！", at_sender=True)
+            await accept.finish(
+                "你的金币不足以接受这场对决！对决还未开始便结束了，请重新装弹！",
+                at_sender=True,
+            )
         else:
             await accept.finish("你的金币不足以接受这场对决！", at_sender=True)
 
@@ -148,9 +179,13 @@ async def _(bot: Bot, event: GroupMessageEvent):
     global rs_player
     try:
         if rs_player[event.group_id][1] == 0:
-            await accept.finish("你要拒绝啥？明明都没有人发起对决的说！", at_sender=True)
+            await accept.finish(
+                "你要拒绝啥？明明都没有人发起对决的说！", at_sender=True
+            )
     except KeyError:
-        await refuse.finish("目前没有进行的决斗，请发送 装弹 开启决斗吧！", at_sender=True)
+        await refuse.finish(
+            "目前没有进行的决斗，请发送 装弹 开启决斗吧！", at_sender=True
+        )
     if (
         rs_player[event.group_id]["at"] != 0
         and event.user_id != rs_player[event.group_id]["at"]
@@ -352,7 +387,9 @@ async def _(bot: Bot, event: GroupMessageEvent):
                 await end_game(bot, event)
                 return
     except KeyError:
-        await shot.finish("目前没有进行的决斗，请发送 装弹 开启决斗吧！", at_sender=True)
+        await shot.finish(
+            "目前没有进行的决斗，请发送 装弹 开启决斗吧！", at_sender=True
+        )
     if rs_player[event.group_id][1] == 0:
         await shot.finish("没有对决，也还没装弹呢，请先输入 装弹 吧！", at_sender=True)
     if (
@@ -383,7 +420,8 @@ async def _(bot: Bot, event: GroupMessageEvent):
             group_id=event.group_id, user_id=int(rs_player[event.group_id]["next"])
         )
         await shot.finish(
-            f"你的左轮不是连发的！该 " f'{user_info.get("card") or user_info["nickname"]} 开枪了'
+            f"你的左轮不是连发的！该 "
+            f'{user_info.get("card") or user_info["nickname"]} 开枪了'
         )
     if rs_player[event.group_id]["bullet"][rs_player[event.group_id]["index"]] != 1:
         await shot.send(

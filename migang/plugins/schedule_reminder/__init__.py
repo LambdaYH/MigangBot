@@ -253,7 +253,9 @@ async def _(state: T_State, job_type: str = ArgStr("job_type")):
     if TYPELIST.get(job_type):
         type_ = TYPELIST[job_type]
     else:
-        await add_task.finish("定时任务类型设置错误，仅支持[date, interval, cron]，具体可发送[定时任务帮助]查看")
+        await add_task.finish(
+            "定时任务类型设置错误，仅支持[date, interval, cron]，具体可发送[定时任务帮助]查看"
+        )
     state["type"] = type_
 
 
@@ -292,14 +294,20 @@ async def _(state: T_State, time_setting: str = ArgStr("time_setting")):
     elif type_ == "date":
         check, time = date_parse(time_setting)
         if not check:
-            await add_task.finish(f"参数错误，请参考{TIMEEXAMPLE[str(type)]}，或发送[定时任务帮助]查看")
+            await add_task.finish(
+                f"参数错误，请参考{TIMEEXAMPLE[str(type)]}，或发送[定时任务帮助]查看"
+            )
         if time <= datetime.now():
-            await add_task.finish(f"请不要设置过去的时间哦，设定的时间{time}，当前时间{datetime.now()}")
+            await add_task.finish(
+                f"请不要设置过去的时间哦，设定的时间{time}，当前时间{datetime.now()}"
+            )
         param["run_date"] = time.strftime("%Y-%m-%d %H:%M:%S")
     elif type_ == "cron":
         check, _, _, _ = cron_parse(time_setting)
         if not check:
-            await add_task.finish(f"参数错误，请参考{TIMEEXAMPLE[str(type)]}，或发送[定时任务帮助]查看")
+            await add_task.finish(
+                f"参数错误，请参考{TIMEEXAMPLE[str(type)]}，或发送[定时任务帮助]查看"
+            )
         param["cron"] = time_setting
 
     async with create_session() as session:
@@ -364,7 +372,9 @@ async def _(state: T_State, time_setting: str = ArgStr("time_setting")):
 async def _(event: MessageEvent, arg: Message = CommandArg()):
     msg = arg.extract_plain_text()
     if not msg:
-        await del_task.finish("参数错误，请按照[删除定时任务 任务id]格式发送", at_sender=True)
+        await del_task.finish(
+            "参数错误，请按照[删除定时任务 任务id]格式发送", at_sender=True
+        )
     if not msg.isdigit():
         await del_task.finish("任务id必须为正整数")
     id_ = int(msg)
@@ -375,7 +385,10 @@ async def _(event: MessageEvent, arg: Message = CommandArg()):
             )
         ).all()
         if id_ <= 0 or id_ > len(user_jobs):
-            await del_task.finish(f"用户不存在id为[{msg}]的定时任务，请使用[查看定时任务]查看", at_sender=True)
+            await del_task.finish(
+                f"用户不存在id为[{msg}]的定时任务，请使用[查看定时任务]查看",
+                at_sender=True,
+            )
         try:
             scheduler.remove_job(str(user_jobs[id_ - 1].id))
         except JobLookupError:
@@ -401,7 +414,8 @@ async def _(event: MessageEvent, arg: Message = CommandArg()):
             id_ = int(msg)
             if id_ <= 0 or id_ > len(user_jobs):
                 await show_task.finish(
-                    f"用户不存在id为[{msg}]的定时任务，请使用[查看定时任务]查看", at_sender=True
+                    f"用户不存在id为[{msg}]的定时任务，请使用[查看定时任务]查看",
+                    at_sender=True,
                 )
             job = user_jobs[id_ - 1]
             if job.type == "cron":
@@ -446,7 +460,9 @@ async def _(event: MessageEvent, arg: Message = CommandArg()):
                             if k in ["days", "hours", "minutes"]:
                                 pa = f"{k}:{v}"
                                 break
-                        ret_msg = f"[id:{i+1}]\n类型:interval\n参数:{pa}\n内容:{job.content}"
+                        ret_msg = (
+                            f"[id:{i+1}]\n类型:interval\n参数:{pa}\n内容:{job.content}"
+                        )
                     ret_msgs.append(ret_msg)
                 await show_task.finish(
                     (
@@ -473,11 +489,11 @@ async def _(event: GroupMessageEvent, session: AsyncSession = Depends(get_sessio
     ret_msgs = []
     for i, job in enumerate(group_jobs):
         if job.type == "cron":
-            ret_msg = f"[id:{i+1}]\n类型:cron\n参数:{job.param['cron']}\n内容:{job.content}"
-        elif job.type == "date":
             ret_msg = (
-                f"[id:{i+1}]\n类型:date\n参数:{job.param['run_date']}\n内容:{job.content}"
+                f"[id:{i+1}]\n类型:cron\n参数:{job.param['cron']}\n内容:{job.content}"
             )
+        elif job.type == "date":
+            ret_msg = f"[id:{i+1}]\n类型:date\n参数:{job.param['run_date']}\n内容:{job.content}"
         elif job.type == "interval":
             pa: str
             for k, v in job.param.items():
@@ -513,11 +529,15 @@ async def _(
         await del_group_task("任务id必须为正整数")
     id_ = int(id_)
     if id_ <= 0 or id_ > len(group_jobs):
-        await del_group_task.finish(f"当前群不存在id[{id_}]的定时任务，请使用[查看群定时任务]查看")
+        await del_group_task.finish(
+            f"当前群不存在id[{id_}]的定时任务，请使用[查看群定时任务]查看"
+        )
     belong_to = group_jobs[id_ - 1].user_id
     await session.delete(group_jobs[id_ - 1])
     await session.commit()
-    await del_group_task.send(f"已删除群内id为[{id_}]的定时任务，该任务属于用户{belong_to}")
+    await del_group_task.send(
+        f"已删除群内id为[{id_}]的定时任务，该任务属于用户{belong_to}"
+    )
 
 
 @help_task.handle()

@@ -93,8 +93,8 @@ class MessageManager:
             if "matcher" in args:
                 params["matcher"] = matcher
             try:
-                if (
-                    reply_ := await func(**params)
+                if reply_ := (
+                    await func(**params)
                     if iscoroutinefunction(func)
                     else func(**params)
                 ):

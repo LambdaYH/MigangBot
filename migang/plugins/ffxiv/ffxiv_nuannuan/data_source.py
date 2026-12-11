@@ -141,7 +141,9 @@ async def get_nuannuan_text() -> None:
         if not nuannuan_text:
             nuannuan_text = ["获取暖暖文字信息失败"]
     else:
-        phase = re.search(r"【FF14/时尚品鉴】第(\d+)期[\S\s]*", res_data["title"]).group(1)
+        phase = re.search(
+            r"【FF14/时尚品鉴】第(\d+)期[\S\s]*", res_data["title"]
+        ).group(1)
         theme_s = res_data["content"].find("主题：")
         cur_phase = str(
             math.floor(

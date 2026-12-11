@@ -50,7 +50,9 @@ change_status = on_regex(
     block=True,
 )
 
-show_group_welcome = on_fullmatch("查看群欢迎语", priority=1, permission=GROUP, block=True)
+show_group_welcome = on_fullmatch(
+    "查看群欢迎语", priority=1, permission=GROUP, block=True
+)
 
 
 def _rule_group_increase(event: GroupIncreaseNoticeEvent) -> bool:

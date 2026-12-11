@@ -136,7 +136,9 @@ async def query_help_plugin(query: str = "") -> str:
 
     entry = plugin_index.resolve(normalized)
     if entry:
-        direct_help_result = await _dispatch_plugin_command(f"帮助 {entry.display_name}")
+        direct_help_result = await _dispatch_plugin_command(
+            f"帮助 {entry.display_name}"
+        )
         if "插件已触发" in direct_help_result:
             return direct_help_result
         help_text = get_plugin_help(normalized) or get_plugin_help(entry.plugin_name)
@@ -210,7 +212,9 @@ async def search_project_plugins(query: str, limit: int = 5) -> str:
         candidate_summary = ", ".join(
             f"{match.entry.plugin_name}({match.score:.1f})" for match in matches[:4]
         )
-        logger.info(f"触发插件检索 LLM 重排: query={query} | candidates={candidate_summary}")
+        logger.info(
+            f"触发插件检索 LLM 重排: query={query} | candidates={candidate_summary}"
+        )
         matches = await plugin_reranker.rerank(query, matches)
     return plugin_index.render_match_results(
         query=query, matches=matches[:limit], event=event

@@ -34,7 +34,9 @@ oreo = on_command("oreo", aliases={"奥利奥"}, priority=26, block=True)
 
 def init():  # 将加载本地图片作为函数封装起来，以便后续作为模块使用
     imge1 = cv2.imread(img_path + "O.png", cv2.IMREAD_UNCHANGED)  # 上半饼
-    imge2_temp = cv2.imread(img_path + "R.png", cv2.IMREAD_UNCHANGED)  # 暂时的馅，后续要做缩小处理
+    imge2_temp = cv2.imread(
+        img_path + "R.png", cv2.IMREAD_UNCHANGED
+    )  # 暂时的馅，后续要做缩小处理
     imge3 = cv2.imread(img_path + "Ob.png", cv2.IMREAD_UNCHANGED)  # 下半饼
 
     # 空白画布，在最底层为馅的时候要用
@@ -45,7 +47,12 @@ def init():  # 将加载本地图片作为函数封装起来，以便后续作�
     width = int(imge2_temp.shape[1] * scale_percent / 100)
     height = int(imge2_temp.shape[0] * scale_percent / 100)
     imge2 = cv2.resize(imge2_temp, (width, height), interpolation=cv2.INTER_AREA)
-    return imge1, imge2, imge3, imge_empty  # 将上半饼，缩小的馅，下半饼以及空白画布作为对象返回
+    return (
+        imge1,
+        imge2,
+        imge3,
+        imge_empty,
+    )  # 将上半饼，缩小的馅，下半饼以及空白画布作为对象返回
 
 
 img1, img2, img3, img_empty = init()

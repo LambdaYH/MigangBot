@@ -16,7 +16,9 @@ __plugin_meta__ = PluginMetadata(
 
 __plugin_category__ = "群功能"
 
-__plugin_task__ = TaskItem(task_name="group_leave", name="退群提醒", default_status=False)
+__plugin_task__ = TaskItem(
+    task_name="group_leave", name="退群提醒", default_status=False
+)
 
 
 def _rule(event: GroupDecreaseNoticeEvent) -> bool:

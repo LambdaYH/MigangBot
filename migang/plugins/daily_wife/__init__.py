@@ -1,6 +1,7 @@
 """
 https://github.com/SonderXiaoming/dailywife
 """
+
 from random import choice
 from datetime import datetime
 
@@ -43,7 +44,9 @@ laopo = on_fullmatch(
 async def get_wife_info(member_info, qqid):
     avatar = await get_user_avatar(qqid, 640)
     member_name = member_info["card"] or member_info["nickname"]
-    result = "今天的群友老婆是:" + MessageSegment.image(avatar) + f"{member_name}({qqid})"
+    result = (
+        "今天的群友老婆是:" + MessageSegment.image(avatar) + f"{member_name}({qqid})"
+    )
     return result
 
 

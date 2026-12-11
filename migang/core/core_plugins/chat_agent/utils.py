@@ -411,7 +411,9 @@ async def _uniform_message_impl(
                         bot=bot, group_id=group_id, user_id=int(qq)
                     )
                     if user_name:
-                        msg += f"@{user_name}"  # 保持给bot看到的内容与真实用户看到的一致
+                        msg += (
+                            f"@{user_name}"  # 保持给bot看到的内容与真实用户看到的一致
+                        )
         elif seg.type == "image":
             msg += "[图片]"
     return msg

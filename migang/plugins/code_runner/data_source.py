@@ -60,7 +60,9 @@ async def runner(msg: str) -> Union[str, MessageSegment]:
     lang = args[0].replace("\r", "")
     if lang not in SUPPORTED_LANGUAGES:
         return MessageSegment.image(
-            await text_to_pic(f"该语言暂不支持...或者可能格式错误？\n支持的语言：\n{list_supp_lang(7)}")
+            await text_to_pic(
+                f"该语言暂不支持...或者可能格式错误？\n支持的语言：\n{list_supp_lang(7)}"
+            )
         )
 
     code = args[1].strip().strip("\n")

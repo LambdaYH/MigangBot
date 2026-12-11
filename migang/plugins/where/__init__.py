@@ -60,4 +60,6 @@ async def _(event: MessageEvent, msg: Message = CommandArg()):
         address = await get_location(location, None, region)
         await search_location.send(MessageSegment.reply(event.message_id) + address)
     except Exception:
-        await search_location.send(MessageSegment.reply(event.message_id) + "无法检索到该地点")
+        await search_location.send(
+            MessageSegment.reply(event.message_id) + "无法检索到该地点"
+        )

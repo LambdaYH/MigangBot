@@ -1,5 +1,5 @@
-"""单独处理poke，因为私聊和群聊都有poke
-"""
+"""单独处理poke，因为私聊和群聊都有poke"""
+
 from nonebot.matcher import Matcher
 from nonebot.message import run_preprocessor
 from nonebot.exception import IgnoredException

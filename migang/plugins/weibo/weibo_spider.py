@@ -52,7 +52,9 @@ async def async_load_data(file: Path) -> List:
                         backup_file, "w", encoding="utf-8"
                     ) as backup:
                         await backup.write(data_str)
-                    logger.warning(f"json文件 {file} 解析失败，已备份到 {backup_file} 并重建空数据：{e}")
+                    logger.warning(
+                        f"json文件 {file} 解析失败，已备份到 {backup_file} 并重建空数据：{e}"
+                    )
                     data = []
     return data if data is not None else []
 
@@ -298,7 +300,9 @@ class BaseWeiboSpider:
             # 没有cookie时，主动获取临时cookie
             global _cookie_warning_printed
             if not _cookie_warning_printed:
-                logger.warning("微博插件未配置cookie，将尝试使用临时cookie（可能很快失效）。建议在配置中添加有效的cookie。")
+                logger.warning(
+                    "微博插件未配置cookie，将尝试使用临时cookie（可能很快失效）。建议在配置中添加有效的cookie。"
+                )
                 _cookie_warning_printed = True
             async with aiohttp.ClientSession() as client:
                 await self._refresh_global_cookie(client)

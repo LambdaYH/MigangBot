@@ -17,7 +17,6 @@ __date__ = "2012.01.05"
 
 
 class NaiveFilter:
-
     """Filter Messages from keywords
 
     very simple filter implementation
@@ -43,7 +42,6 @@ class NaiveFilter:
 
 
 class BSFilter:
-
     """Filter Messages from keywords
 
     Use Back Sorted Mapping to reduce replacement times
@@ -96,7 +94,6 @@ class BSFilter:
 
 
 class DFAFilter:
-
     """Filter Messages from keywords
 
     Use DFA to keep algorithm perform constantly

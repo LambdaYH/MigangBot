@@ -35,7 +35,11 @@ eorzean_zhanbu = on_command(
     cmd="/占卜", aliases={"、占卜", "/zhanbu"}, priority=5, block=True
 )
 
-kExceptionNotice = ("占卜水晶球滑落了~正在重新捡起(擦擦)", "水晶球化为碎片，正在尝试重组~", "星天开门！")
+kExceptionNotice = (
+    "占卜水晶球滑落了~正在重新捡起(擦擦)",
+    "水晶球化为碎片，正在尝试重组~",
+    "星天开门！",
+)
 
 
 @eorzean_zhanbu.handle()

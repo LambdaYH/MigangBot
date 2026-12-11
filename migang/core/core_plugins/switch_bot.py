@@ -1,5 +1,4 @@
-"""关闭或启用Bot
-"""
+"""关闭或启用Bot"""
 
 from nonebot.log import logger
 from nonebot.rule import to_me

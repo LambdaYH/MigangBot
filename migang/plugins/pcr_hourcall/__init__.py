@@ -1,5 +1,5 @@
-"""HoshinoBot来的
-"""
+"""HoshinoBot来的"""
+
 from datetime import datetime
 
 from nonebot.plugin import PluginMetadata

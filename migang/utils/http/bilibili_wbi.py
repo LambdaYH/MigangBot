@@ -1,6 +1,7 @@
 """B站Wbi签名
 https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/docs/misc/sign/wbi.md
 """
+
 import time
 import urllib.parse
 from hashlib import md5

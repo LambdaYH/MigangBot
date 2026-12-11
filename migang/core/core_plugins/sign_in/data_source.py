@@ -69,9 +69,13 @@ async def handle_sign_in(user_id: int, user_name: str, bot_name: str):
                                 **user.next_effect_params[i],
                             )
                         except Exception as e:
-                            logger.error(f"执行 {effect.name} 的下一次触发签到效果发生异常：{e}")
+                            logger.error(
+                                f"执行 {effect.name} 的下一次触发签到效果发生异常：{e}"
+                            )
                     else:
-                        logger.warning(f"签到效果 {effect.name} 不存在下一次签到的效果，但被触发了")
+                        logger.warning(
+                            f"签到效果 {effect.name} 不存在下一次签到的效果，但被触发了"
+                        )
             # 触发随机效果
             effect = sign_in_effect.random_effect()
             try:

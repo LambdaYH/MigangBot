@@ -185,7 +185,9 @@ __plugin_task__ = []
 try:
     _load_config()
 except Exception as e:
-    logger.warning(f"微博推送加载异常，若初次加载微博推送，请等待配置文件生成完成并按需修改后重新启动：{e}")
+    logger.warning(
+        f"微博推送加载异常，若初次加载微博推送，请等待配置文件生成完成并按需修改后重新启动：{e}"
+    )
 
 weibo_list = on_fullmatch(
     ("可订阅微博列表", "weibo-list"),

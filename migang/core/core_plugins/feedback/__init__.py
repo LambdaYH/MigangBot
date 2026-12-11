@@ -40,7 +40,9 @@ async def _(bot: Bot, event: MessageEvent, arg: Message = CommandArg()):
         timeNow = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         white = int(list(bot.config.superusers)[0])
         if not text:
-            await feedback.finish("请按照[.send + 您的留言]格式重新发送", at_sender=True)
+            await feedback.finish(
+                "请按照[.send + 您的留言]格式重新发送", at_sender=True
+            )
         if isinstance(event, GroupMessageEvent):
             group_id = event.group_id
             group_name = "#未知群名#"

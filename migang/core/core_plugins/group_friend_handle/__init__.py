@@ -1,5 +1,5 @@
-"""处理和群还有好友相关的一些邀请，退群事件
-"""
+"""处理和群还有好友相关的一些邀请，退群事件"""
+
 import asyncio
 from io import BytesIO
 from datetime import datetime
@@ -113,7 +113,10 @@ help_msg = on_command(".help", aliases={"。help", "/帮助"}, block=True, prior
 friend_request = on_request(priority=1, block=True)
 group_request = on_request(priority=1, block=True)
 show_request = on_fullmatch(
-    ("查看所有请求", "查看好友请求", "查看入群请求"), permission=SUPERUSER, block=True, priority=1
+    ("查看所有请求", "查看好友请求", "查看入群请求"),
+    permission=SUPERUSER,
+    block=True,
+    priority=1,
 )
 reset_request = on_fullmatch(
     ("清空所有请求", "清空好友请求", "清空入群请求"), priority=1, permission=SUPERUSER
@@ -127,7 +130,10 @@ handle_request = on_command(
     permission=SUPERUSER,
 )
 change_request_handle = on_regex(
-    r"^修改(群|好友)请求处理方式(询问|同意|拒绝)$", priority=1, block=False, permission=SUPERUSER
+    r"^修改(群|好友)请求处理方式(询问|同意|拒绝)$",
+    priority=1,
+    block=False,
+    permission=SUPERUSER,
 )
 
 
@@ -401,7 +407,9 @@ async def _(reg_group: Tuple[str, ...] = RegexGroup()):
     else:
         global _handle_friend
         _handle_friend = reg_group[1]
-    await change_request_handle.send(f"处理{reg_group[0]}方式已更改为{reg_group[1]}，下次重启前有效")
+    await change_request_handle.send(
+        f"处理{reg_group[0]}方式已更改为{reg_group[1]}，下次重启前有效"
+    )
 
 
 @allow_group.handle()
@@ -464,7 +472,9 @@ async def _(bot: Bot, event: GroupDecreaseNoticeEvent):
         allowed_group.remove(event.group_id)
     permission_manager.set_group_perm(event.group_id, permission=BLACK)
     permission_manager.set_user_perm(event.user_id, permission=BLACK)
-    logger.info(f"已拉黑用户 {operator_name}({operator_id}) 与群 {group_name}({group_id})")
+    logger.info(
+        f"已拉黑用户 {operator_name}({operator_id}) 与群 {group_name}({group_id})"
+    )
 
 
 @friend_add.handle()

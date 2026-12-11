@@ -1,5 +1,5 @@
-"""网络环境可能导致无法访问
-"""
+"""网络环境可能导致无法访问"""
+
 import os
 import re
 
@@ -57,7 +57,9 @@ async def _(bot: Bot, event: MessageEvent, cmd: str = Startswith()):
         )
         texts = [
             MessageSegment.node_custom(
-                user_id=event.self_id, nickname="无情的搜索机器", content="搜索到以下结果"
+                user_id=event.self_id,
+                nickname="无情的搜索机器",
+                content="搜索到以下结果",
             )
         ]
         count = 0
@@ -97,7 +99,11 @@ URL:{href}
             MessageSegment.node_custom(
                 user_id=event.self_id,
                 nickname="无情的搜索机器",
-                content=f"共{total}个结果，仅显示前3个" if total > count else f"共{count}个结果",
+                content=(
+                    f"共{total}个结果，仅显示前3个"
+                    if total > count
+                    else f"共{count}个结果"
+                ),
             )
         )
     if isinstance(event, GroupMessageEvent):

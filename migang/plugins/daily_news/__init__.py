@@ -33,7 +33,9 @@ usage：
 __plugin_category__ = "订阅"
 
 __plugin_task__ = TaskItem(
-    task_name="daily_news", name="每日早报", description="每天早晨09点09分定时推送今日早报"
+    task_name="daily_news",
+    name="每日早报",
+    description="每天早晨09点09分定时推送今日早报",
 )
 
 dailynews = on_fullmatch("今日早报", priority=13, block=True, rule=to_me())

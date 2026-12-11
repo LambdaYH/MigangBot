@@ -46,9 +46,11 @@ async def update_suits_img():
         if id_ not in suits:
             suits[id_] = {
                 "url": item["content"],
-                "name": item["title"].strip()
-                if item["title"].strip()
-                else "不愿意透露姓名的大裙子",
+                "name": (
+                    item["title"].strip()
+                    if item["title"].strip()
+                    else "不愿意透露姓名的大裙子"
+                ),
             }
             insert_count += 1
         if f"{id_}.jpg" not in img_set:

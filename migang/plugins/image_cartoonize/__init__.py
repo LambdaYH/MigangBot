@@ -1,6 +1,7 @@
 """
 https://github.com/A-kirami/nonebot-plugin-cartoon
 """
+
 from nonebot import on_command
 from nonebot.log import logger
 from nonebot.params import Arg
@@ -63,5 +64,7 @@ async def _(state: T_State):
         image = await cartonization(state["urls"][0])
     except Exception as e:
         logger.opt(exception=e).warning("图像卡通化失败")
-        await cartoonize.finish("二向箔发射失败, 请联系歌者或稍后重试", reply_message=True)
+        await cartoonize.finish(
+            "二向箔发射失败, 请联系歌者或稍后重试", reply_message=True
+        )
     await cartoonize.finish(MessageSegment.image(image), reply_message=True)

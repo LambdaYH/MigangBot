@@ -32,7 +32,9 @@ __plugin_category__ = "原神相关"
 
 material = on_fullmatch("今日素材", priority=5, block=True)
 
-super_cmd = on_fullmatch("更新原神今日素材", permission=SUPERUSER, priority=1, block=True)
+super_cmd = on_fullmatch(
+    "更新原神今日素材", permission=SUPERUSER, priority=1, block=True
+)
 
 IMAGE_PATH = DATA_PATH / "migang_genshin" / "material_remind"
 IMAGE_PATH.mkdir(exist_ok=True, parents=True)

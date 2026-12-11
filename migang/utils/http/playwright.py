@@ -58,5 +58,7 @@ async def screenshot(
                         card = await card.query_selector(e)
             return await card.screenshot(path=path, timeout=timeout, type=type_)
     except Exception as e:
-        logger.warning(f"Playwright 截图 url：{url} element：{element} 发生错误 {type(e)}：{e}")
+        logger.warning(
+            f"Playwright 截图 url：{url} element：{element} 发生错误 {type(e)}：{e}"
+        )
     return None

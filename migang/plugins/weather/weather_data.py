@@ -9,8 +9,7 @@ from .types import APIError, ConfigError, CityNotFoundError
 from .model import AirApi, NowApi, DailyApi, HourlyApi, WarningApi
 
 
-class NoWeatherDataError(Exception):
-    ...
+class NoWeatherDataError(Exception): ...
 
 
 class Weather:

@@ -144,7 +144,9 @@ class ConfigManager:
         """
         data = await self.__async_get_config(plugin_name)
         if plugin_config not in data:
-            raise ConfigNoExistError(f"插件 {plugin_name} 的配置项 {plugin_config} 不存在！")
+            raise ConfigNoExistError(
+                f"插件 {plugin_name} 的配置项 {plugin_config} 不存在！"
+            )
         return (
             data[plugin_config]
             if data[plugin_config] is not None
@@ -175,7 +177,9 @@ class ConfigManager:
         """
         data = self.__sync_get_config(plugin_name)
         if plugin_config not in data:
-            raise ConfigNoExistError(f"插件 {plugin_name} 的配置项 {plugin_config} 不存在！")
+            raise ConfigNoExistError(
+                f"插件 {plugin_name} 的配置项 {plugin_config} 不存在！"
+            )
         return (
             data[plugin_config]
             if data[plugin_config] is not None

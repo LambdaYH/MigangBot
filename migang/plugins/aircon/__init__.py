@@ -1,6 +1,7 @@
 """
 https://github.com/iamwyh2019/aircon
 """
+
 from nonebot.matcher import Matcher
 from nonebot.plugin import PluginMetadata
 from nonebot import require, on_command, on_fullmatch
@@ -34,13 +35,17 @@ usage：
 
 __plugin_category__ = "群功能"
 
-switch_aircon = on_fullmatch(("开空调", "关空调"), priority=5, block=True, permission=GROUP)
+switch_aircon = on_fullmatch(
+    ("开空调", "关空调"), priority=5, block=True, permission=GROUP
+)
 cur_temp = on_fullmatch("当前温度", priority=5, block=True, permission=GROUP)
 set_temp = on_command("设置温度", priority=5, block=True, permission=GROUP)
 set_env_temp = on_command("设置环境温度", priority=5, block=True, permission=GROUP)
 set_wind_rate = on_command("设置风速", priority=5, block=True, permission=GROUP)
 aircon_type = on_fullmatch("空调类型", priority=5, block=True, permission=GROUP)
-switch_type = on_fullmatch(("升级空调", "降级空调"), priority=5, block=True, permission=GROUP)
+switch_type = on_fullmatch(
+    ("升级空调", "降级空调"), priority=5, block=True, permission=GROUP
+)
 
 ac_type_text = ["家用空调", "中央空调"]
 AIRCON_HOME = 0

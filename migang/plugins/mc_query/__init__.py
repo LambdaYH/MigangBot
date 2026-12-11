@@ -1,5 +1,5 @@
-"""移植自https://github.com/lgc2333/nonebot-plugin-picmcstat和MeetWq/mybot和https://github.com/nikissXI/nonebot_plugins/tree/main/nonebot_plugin_mc_server_status
-"""
+"""移植自https://github.com/lgc2333/nonebot-plugin-picmcstat和MeetWq/mybot和https://github.com/nikissXI/nonebot_plugins/tree/main/nonebot_plugin_mc_server_status"""
+
 from nonebot.matcher import Matcher
 from nonebot.plugin import PluginMetadata
 from nonebot.params import CommandArg, Startswith
@@ -113,7 +113,9 @@ async def _(event: MessageEvent, args: Message = CommandArg()):
 async def _(event: MessageEvent, args: Message = CommandArg()):
     params = args.extract_plain_text().split(" ")
     if len(params) != 3:
-        await add_mc.finish("参数错误，请按照[添加mcs 服务器名 ip:<port> je/be]重新发送")
+        await add_mc.finish(
+            "参数错误，请按照[添加mcs 服务器名 ip:<port> je/be]重新发送"
+        )
     group_id, user_id = (
         event.group_id if isinstance(event, GroupMessageEvent) else None,
         event.user_id,

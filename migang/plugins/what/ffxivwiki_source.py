@@ -220,14 +220,18 @@ async def parse_item_garland(item_id, name_lang):
             result.append(
                 "  -- {} {} {}".format(
                     vendor_partial["n"],
-                    await gt_core(
-                        f"locationIndex.{vendor_partial['l']}.name", name_lang
-                    )
-                    if "l" in vendor_partial.keys()
-                    else "",
-                    f"({vendor_partial['c'][0]}, {vendor_partial['c'][1]})"
-                    if "c" in vendor_partial.keys()
-                    else "",
+                    (
+                        await gt_core(
+                            f"locationIndex.{vendor_partial['l']}.name", name_lang
+                        )
+                        if "l" in vendor_partial.keys()
+                        else ""
+                    ),
+                    (
+                        f"({vendor_partial['c'][0]}, {vendor_partial['c'][1]})"
+                        if "c" in vendor_partial.keys()
+                        else ""
+                    ),
                 )
             )
             i += 1
@@ -269,14 +273,18 @@ async def parse_item_garland(item_id, name_lang):
                 result.append(
                     "  -- {} {} {}".format(
                         vendor_partial["n"],
-                        await gt_core(
-                            f"locationIndex.{vendor_partial['l']}.name", name_lang
-                        )
-                        if "l" in vendor_partial.keys()
-                        else "",
-                        f"({vendor_partial['c'][0]}, {vendor_partial['c'][1]})"
-                        if "c" in vendor_partial.keys()
-                        else "",
+                        (
+                            await gt_core(
+                                f"locationIndex.{vendor_partial['l']}.name", name_lang
+                            )
+                            if "l" in vendor_partial.keys()
+                            else ""
+                        ),
+                        (
+                            f"({vendor_partial['c'][0]}, {vendor_partial['c'][1]})"
+                            if "c" in vendor_partial.keys()
+                            else ""
+                        ),
                     )
                 )
                 j += 1
@@ -293,9 +301,11 @@ async def parse_item_garland(item_id, name_lang):
                         result.append(f"等共计{len(listing['item'])}项商品兑换")
                         break
                     listing_str += "- {}{} *{}\n".format(
-                        item["name"]
-                        if str(listingItem["id"]) == str(item_id)
-                        else partials[("item", str(listingItem["id"]))]["n"],
+                        (
+                            item["name"]
+                            if str(listingItem["id"]) == str(item_id)
+                            else partials[("item", str(listingItem["id"]))]["n"]
+                        ),
                         "HQ" if "hq" in listingItem.keys() else "",
                         listingItem["amount"],
                     )
@@ -306,9 +316,11 @@ async def parse_item_garland(item_id, name_lang):
                         result.append(f"等共计{len(listing['currency'])}项商品兑换")
                         break
                     currency_str += "- {}{} *{}\n".format(
-                        item["name"]
-                        if str(currency["id"]) == str(item_id)
-                        else partials[("item", str(currency["id"]))]["n"],
+                        (
+                            item["name"]
+                            if str(currency["id"]) == str(item_id)
+                            else partials[("item", str(currency["id"]))]["n"]
+                        ),
                         "HQ" if "hq" in currency.keys() else "",
                         currency["amount"],
                     )

@@ -1,5 +1,4 @@
-"""获取帮助图片、插件帮助、群被动状态
-"""
+"""获取帮助图片、插件帮助、群被动状态"""
 
 import re
 from io import BytesIO
@@ -159,7 +158,9 @@ async def _(event: MessageEvent, args: Message = CommandArg()):
                 plugin_name=plugin_name, user_id=event.user_id
             )
         ):
-            await command_list.finish(f"当前用户/群权限不足，无法查看插件 {name} 的信息")
+            await command_list.finish(
+                f"当前用户/群权限不足，无法查看插件 {name} 的信息"
+            )
         plugin = get_plugin(plugin_name)
         matchers = plugin.matcher
         commands = {
@@ -176,7 +177,9 @@ async def _(event: MessageEvent, args: Message = CommandArg()):
                     matcher_permissions.add("超级用户指令")
                 else:
                     if perm.call.__name__ == "_group":
-                        matcher_permissions |= set(["群员可用指令", "群管理员可用指令", "群主可用指令"])
+                        matcher_permissions |= set(
+                            ["群员可用指令", "群管理员可用指令", "群主可用指令"]
+                        )
                     elif perm.call.__name__ == "_group_member":
                         matcher_permissions.add("群员可用指令")
                     elif perm.call.__name__ == "_group_admin":
@@ -186,7 +189,9 @@ async def _(event: MessageEvent, args: Message = CommandArg()):
                     elif perm.call.__name__ == "_private_friend":
                         matcher_permissions.add("私聊可用指令")
             if not matcher_permissions:
-                matcher_permissions = set(["群员可用指令", "群管理员可用指令", "群主可用指令", "私聊可用指令"])
+                matcher_permissions = set(
+                    ["群员可用指令", "群管理员可用指令", "群主可用指令", "私聊可用指令"]
+                )
             to_me = False
             for dep in matcher.rule.checkers:
                 if isinstance(dep.call, ToMeRule):

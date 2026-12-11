@@ -59,7 +59,9 @@ class PluginReranker:
                 ),
                 HumanMessage(
                     content=(
-                        f"用户请求：{query}\n" f"候选插件：\n{candidate_block}\n" "请选择最匹配的插件。"
+                        f"用户请求：{query}\n"
+                        f"候选插件：\n{candidate_block}\n"
+                        "请选择最匹配的插件。"
                     )
                 ),
             ]

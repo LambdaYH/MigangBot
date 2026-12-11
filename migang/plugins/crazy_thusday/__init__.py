@@ -1,6 +1,7 @@
 """
 https://github.com/MinatoAquaCrews/nonebot_plugin_crazy_thursday
 """
+
 import random
 from typing import List
 from pathlib import Path

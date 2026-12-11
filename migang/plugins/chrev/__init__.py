@@ -2,6 +2,7 @@
 https://github.com/FloatTech/ZeroBot-Plugin
 AGPL v3 协议开源
 """
+
 from nonebot import on_command
 from nonebot.params import CommandArg
 from nonebot.plugin import PluginMetadata

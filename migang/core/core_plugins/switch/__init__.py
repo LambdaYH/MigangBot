@@ -91,7 +91,11 @@ async def _(
         clean_group_help_image(event.group_id)
         await switch.finish(
             f"已{cmd}全部插件"
-            + (f"，不包括{count}个全局禁用与无权限插件" if "cmd" == "开启" and count != 0 else "")
+            + (
+                f"，不包括{count}个全局禁用与无权限插件"
+                if "cmd" == "开启" and count != 0
+                else ""
+            )
         )
     elif param == "全部被动":
         count = 0
@@ -110,7 +114,11 @@ async def _(
         clean_group_task_image(event.group_id)
         await switch.finish(
             f"已{cmd}全部被动"
-            + (f"，不包括{count}个全局禁用与无权限被动" if "cmd" == "开启" and count != 0 else "")
+            + (
+                f"，不包括{count}个全局禁用与无权限被动"
+                if "cmd" == "开启" and count != 0
+                else ""
+            )
         )
     if cmd in ("开启被动", "关闭被动") and (name := task_manager.get_task_name(param)):
         if cmd == "开启被动" and not await group_manager.set_task_enable(
@@ -177,7 +185,9 @@ async def _(
         clean_all_task_image()
         await switch.finish(f"已{cmd}全部被动")
 
-    if cmd in ("全局开启被动", "全局关闭被动") and (name := task_manager.get_task_name(param)):
+    if cmd in ("全局开启被动", "全局关闭被动") and (
+        name := task_manager.get_task_name(param)
+    ):
         if cmd == "全局开启被动":
             await task_manager.enable_task(task_name=name)
         elif cmd == "全局关闭被动":

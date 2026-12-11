@@ -31,7 +31,9 @@ async def _(arg: Message = CommandArg()):
     try:
         episode = arg.extract_plain_text()
         if not episode:
-            await suoxie.finish("你想知道哪个拼音缩写的全称呢？请发送[缩写 xxx]查看哦", at_sender=True)
+            await suoxie.finish(
+                "你想知道哪个拼音缩写的全称呢？请发送[缩写 xxx]查看哦", at_sender=True
+            )
         body = {"text": episode}
         async with aiohttp.ClientSession(json_serialize=ujson.dumps) as client:
             r = await client.post(

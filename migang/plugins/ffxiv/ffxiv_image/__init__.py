@@ -44,7 +44,9 @@ lalafell = on_regex(r"^[/-](肥|母|公|拉拉)肥$", priority=5, block=True)
 hrothgar = on_fullmatch(("/大猫", "-大猫"), priority=5, block=True)
 elezen = on_regex(r"^[/-](男|女)精$", priority=5, block=True)
 
-morning_night = on_fullmatch(("/早安", "-早安", "/晚安", "-晚安"), priority=5, block=True)
+morning_night = on_fullmatch(
+    ("/早安", "-早安", "/晚安", "-晚安"), priority=5, block=True
+)
 
 race_to_table = {
     "猫": "miqote",

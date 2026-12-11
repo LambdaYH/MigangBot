@@ -240,8 +240,12 @@ class LangChainChatBot:
                         chat_history
                     )
                     if contextual_image_query:
-                        effective_user_query = f"{contextual_image_query} [当前消息附带图片]"
-                        logger.info(f"纯图片续聊，补全上下文意图: {contextual_image_query}")
+                        effective_user_query = (
+                            f"{contextual_image_query} [当前消息附带图片]"
+                        )
+                        logger.info(
+                            f"纯图片续聊，补全上下文意图: {contextual_image_query}"
+                        )
                 direct_image_chat_mode = (
                     has_image
                     and is_general_image_understanding_query(effective_user_query)
@@ -357,7 +361,9 @@ class LangChainChatBot:
                     await matcher.send("由于内容过多，麦克风被抢走了...")
                 elif not final_response_text and has_image:
                     logger.warning("当前消息包含图片，但模型未返回可见内容")
-                    await matcher.send("我收到图片了，但这次没有成功看出来。你可以再具体问我想看图里的哪部分。")
+                    await matcher.send(
+                        "我收到图片了，但这次没有成功看出来。你可以再具体问我想看图里的哪部分。"
+                    )
                 full_response_str = (
                     "*;".join(sent_parts) if sent_parts else final_response_text
                 )

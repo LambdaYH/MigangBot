@@ -5,6 +5,7 @@ Revises:
 Create Date: 2023-08-10 19:22:35.717613
 
 """
+
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql

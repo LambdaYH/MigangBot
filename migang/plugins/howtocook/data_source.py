@@ -113,7 +113,9 @@ async def update_menu():
                         await save()
                         menu_local["data"][name] = {"sha": item["sha"]}
                     except RetryError:
-                        logger.error(f"{name}的菜单图片下载失败！{traceback.format_exc()}")
+                        logger.error(
+                            f"{name}的菜单图片下载失败！{traceback.format_exc()}"
+                        )
         await generate_menu_image(menu_local["data"])
         await async_save_data(menu_local, MENU_FILE)
 

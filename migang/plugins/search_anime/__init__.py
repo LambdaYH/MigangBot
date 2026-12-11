@@ -28,7 +28,10 @@ __plugin_meta__ = PluginMetadata(
 )
 __plugin_category__ = "一些工具"
 __plugin_config__ = ConfigItem(
-    "max_count", initial_value=10, default_value=10, description="搜索动漫返回的最大数量"
+    "max_count",
+    initial_value=10,
+    default_value=10,
+    description="搜索动漫返回的最大数量",
 )
 
 

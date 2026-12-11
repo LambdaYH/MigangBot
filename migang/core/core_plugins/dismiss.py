@@ -21,7 +21,10 @@ usage：
     supported_adapters={"~onebot.v11"},
 )
 __plugin_config__ = ConfigItem(
-    key="leave_msg", initial_value="哼！走了", default_value="", description="退群前最后说的话（"
+    key="leave_msg",
+    initial_value="哼！走了",
+    default_value="",
+    description="退群前最后说的话（",
 )
 
 

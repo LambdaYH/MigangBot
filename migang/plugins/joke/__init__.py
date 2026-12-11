@@ -1,6 +1,7 @@
 """
 https://github.com/SAGIRI-kawaii/sagiri-bot/tree/Ariadne-v4/modules/self_contained/joke
 """
+
 import random
 from pathlib import Path
 from typing import Tuple, Annotated

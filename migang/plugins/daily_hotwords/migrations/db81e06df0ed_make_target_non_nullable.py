@@ -5,6 +5,7 @@ Revises: 2741a36d9182
 Create Date: 2023-08-12 23:49:56.803715
 
 """
+
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects.postgresql import JSONB

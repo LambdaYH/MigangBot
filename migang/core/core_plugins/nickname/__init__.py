@@ -1,5 +1,4 @@
-"""设定与获取个人昵称
-"""
+"""设定与获取个人昵称"""
 
 from random import choice, randint
 
@@ -47,7 +46,9 @@ set_nickname = on_command(
 query_nickname = on_fullmatch(
     ("我叫什么", "我是谁", "我的名字"), priority=1, block=True, rule=to_me()
 )
-cancel_nickname = on_fullmatch(("取消昵称", "忘了我吧"), priority=5, block=True, rule=to_me())
+cancel_nickname = on_fullmatch(
+    ("取消昵称", "忘了我吧"), priority=5, block=True, rule=to_me()
+)
 
 
 @set_nickname.handle()
@@ -78,7 +79,9 @@ async def _(bot: Bot, event: MessageEvent, args: Message = CommandArg()):
                     ret += "..."
             else:
                 ret += ch
-        await set_nickname.finish(f"好哦，以后就叫你{ret}，诶，昵称太长了好像没记住...（昵称不能超过10个字）")
+        await set_nickname.finish(
+            f"好哦，以后就叫你{ret}，诶，昵称太长了好像没记住...（昵称不能超过10个字）"
+        )
     if user := await UserProperty.filter(user_id=event.user_id).first():
         user.nickname = name
         await user.save(update_fields=["nickname"])

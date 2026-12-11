@@ -34,4 +34,6 @@ ffxiv_nuannuan = on_fullmatch(
 @ffxiv_nuannuan.handle()
 async def _(bot: Bot, event: Union[GroupMessageEvent, PrivateMessageEvent]):
     phase = get_cur_phase()
-    await ffxiv_nuannuan.send(f"当前应为第{phase}周。FF14时尚品鉴工具·游玩C哩酱: https://www.youwanc.com/")
+    await ffxiv_nuannuan.send(
+        f"当前应为第{phase}周。FF14时尚品鉴工具·游玩C哩酱: https://www.youwanc.com/"
+    )

@@ -136,18 +136,24 @@ async def init_plugin_info():
         if await plugin_manager.add(
             plugin_name=plugin_name,
             name=name,
-            aliases=plugin.module.__getattribute__("__plugin_aliases__")
-            if hasattr(plugin.module, "__plugin_aliases__")
-            else [],
+            aliases=(
+                plugin.module.__getattribute__("__plugin_aliases__")
+                if hasattr(plugin.module, "__plugin_aliases__")
+                else []
+            ),
             author=author,
             version=version,
-            category=plugin.module.__getattribute__("__plugin_category__")
-            if hasattr(plugin.module, "__plugin_category__")
-            else "功能",
+            category=(
+                plugin.module.__getattribute__("__plugin_category__")
+                if hasattr(plugin.module, "__plugin_category__")
+                else "功能"
+            ),
             usage=usage,
-            default_status=plugin.module.__getattribute__("__default_status__")
-            if hasattr(plugin.module, "__default_status__")
-            else True,
+            default_status=(
+                plugin.module.__getattribute__("__default_status__")
+                if hasattr(plugin.module, "__default_status__")
+                else True
+            ),
             hidden=hidden,
             group_permission=group_permission,
             user_permission=user_permission,

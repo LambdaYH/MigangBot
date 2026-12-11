@@ -1,6 +1,7 @@
 """
 检测指令冲突
 """
+
 import re
 from collections import defaultdict
 from typing import Dict, Tuple, Union, DefaultDict

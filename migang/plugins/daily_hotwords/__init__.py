@@ -48,7 +48,9 @@ __plugin_category__ = "订阅"
 schedule_cmd = on_alconna(
     Alconna(
         "热词定时发送",
-        Option("--action", Args["action_type", ["状态", "开启", "关闭"]], default="状态"),
+        Option(
+            "--action", Args["action_type", ["状态", "开启", "关闭"]], default="状态"
+        ),
         Args["type", ["每日"]]["time?", str],
     ),
     permission=admin_permission(),
@@ -81,7 +83,9 @@ async def _(
     if action_type.result == "状态":
         schedule_time = await schedule_service.get_schedule(target)
         await schedule_cmd.finish(
-            f"热词每日定时发送已开启，发送时间为：{schedule_time}" if schedule_time else "热词每日定时发送未开启"
+            f"热词每日定时发送已开启，发送时间为：{schedule_time}"
+            if schedule_time
+            else "热词每日定时发送未开启"
         )
     elif action_type.result == "开启":
         schedule_time = None
