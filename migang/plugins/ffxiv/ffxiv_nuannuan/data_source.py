@@ -160,18 +160,18 @@ async def get_nuannuan_text() -> None:
         nuannuan_text = msg
 
 
-@get_driver().on_startup
-async def _():
-    logger.info("正在初始化暖暖数据...")
-    if not nuannuan_path.exists():
-        asyncio.create_task(get_nuannuan_image())
-    # asyncio.create_task(get_nuannuan_text())
+# @get_driver().on_startup
+# async def _():
+#     logger.info("正在初始化暖暖数据...")
+#     if not nuannuan_path.exists():
+#         asyncio.create_task(get_nuannuan_image())
+#     # asyncio.create_task(get_nuannuan_text())
 
 
-@scheduler.scheduled_job(
-    "cron",
-    hour="*/2",
-    minute=8,
-)
-async def _():
-    await asyncio.gather(*[get_nuannuan_image()])
+# @scheduler.scheduled_job(
+#     "cron",
+#     hour="*/2",
+#     minute=8,
+# )
+# async def _():
+#     await asyncio.gather(*[get_nuannuan_image()])

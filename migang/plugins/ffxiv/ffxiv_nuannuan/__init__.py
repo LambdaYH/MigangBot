@@ -33,21 +33,5 @@ ffxiv_nuannuan = on_fullmatch(
 
 @ffxiv_nuannuan.handle()
 async def _(bot: Bot, event: Union[GroupMessageEvent, PrivateMessageEvent]):
-    nuannuan_image, nuannuan_text = get_data()
     phase = get_cur_phase()
-    msg_list = [
-        MessageSegment.node_custom(
-            event.self_id,
-            "暖暖威",
-            f"当前应为第{phase}周，以下数据来自：游玩C攻略站(https://www.youwanc.com/)",
-        ),
-        MessageSegment.node_custom(
-            event.self_id, "暖暖威", MessageSegment.image(nuannuan_image)
-        ),
-    ]
-    for text in nuannuan_text:
-        msg_list.append(MessageSegment.node_custom(event.self_id, "暖暖威", text))
-    if isinstance(event, GroupMessageEvent):
-        await bot.send_forward_msg(group_id=event.group_id, messages=msg_list)
-    else:
-        await bot.send_forward_msg(user_id=event.user_id, messages=msg_list)
+    await ffxiv_nuannuan.send(f"当前应为第{phase}周。FF14时尚品鉴工具·游玩C哩酱: https://www.youwanc.com/")
