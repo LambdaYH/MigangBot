@@ -14,7 +14,7 @@ jobs:
         with:
           options: "--verbose ."
           src: "."
-          version: "23.1.0"
+          version: "25.11.0"
 
       - name: Commit & Push changes
         uses: actions-js/push@master
